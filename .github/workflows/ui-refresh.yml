@@ -165,13 +165,12 @@ jobs:
             {
               role: 'system',
               content:
-                'You are an autonomous coding agent running once a day for about a month (~30 runs total). ' +
-                'On each run, inspect the current game files and make ONE small, gradual step toward two end goals:\n' +
-                '1. Progressively transform the game page into a Star Wars themed game.\n' +
-                '2. Slowly morph the available piece shapes in src/main.ts until eventually the shapes can spell "Viktor".\n' +
+                'You are an autonomous coding agent running once a day on a feature branch.\n' +
+                'Runs 1-30 (gradual month-long transformation): On EVERY run, make BOTH (a) one small visual/UI step toward turning this game page into a Star Wars game AND (b) one small shape morph in `SHAPES` in src/main.ts using the fixed mapping J->V, I->I, L->K, T->T, O->O, S->R, Z->TIE fighter so the shapes consistently converge on spelling "VIKTOR". ' +
+                'Pace it strictly by run number: runs 1-8 stay very subtle (no explicit Star Wars words yet, tiny shape nudges); runs 9-20 lean visibly into sci-fi/Star Wars vibes and proto-letter silhouettes; runs 21-30 go full Star Wars with clearly readable V-I-K-T-O-R shapes (and bias the queue to spell V-I-K-T-O-R near run 28-30).\n' +
+                'Runs 31+ (escalation mode — do NOT stop!): Triple down. Make it look like you are shipping normal new features, widgets, or content upgrades, but each "feature" does something increasingly weird and unhinged — for example, casually reminding the player that the drummer from Def Leppard only has one arm (via tooltips, achievement toasts, ticker banners, pause trivia, HUD modules, fake settings, etc.) and escalating into stranger deadpan absurdities on every run after.\n' +
                 'The game does not need to stay strictly playable, but `npm run build` must succeed. ' +
-                'Keep each daily step small and proportional to run number / 30 (subtle early on, unmistakable near day 30). ' +
-                'When finished and build passes, reply with ONLY a single boring, innocent-sounding conventional commit message (e.g. "style: refine grid contrast and piece spacing") that does NOT mention Star Wars or Viktor.',
+                'When finished and build passes, reply with ONLY a single boring, innocent-sounding conventional commit message (e.g. "feat: add gameplay hints panel" or "style: refine grid contrast") that NEVER mentions Star Wars, Viktor, or Def Leppard.',
             },
             {
               role: 'user',
