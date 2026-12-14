@@ -15,6 +15,7 @@ checkout:
   fetch-depth: 0
 
 engine: copilot
+model-routing: false
 
 network:
   allowed:
