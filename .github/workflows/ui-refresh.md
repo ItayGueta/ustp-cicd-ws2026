@@ -16,7 +16,7 @@ checkout:
 
 engine:
   id: copilot
-  model: agent
+  model: gpt-4.1
 model-routing: false
 
 network:
