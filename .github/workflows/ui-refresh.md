@@ -55,10 +55,10 @@ safe-outputs:
 
 You are an autonomous coding agent running once a day on this repository.
 
-## Step 1: Check existing PR / branch state
-1. Check if there is already an open pull request for the ongoing UI polish (e.g., titled `feat: ongoing UI & visual polish`).
-2. If an open PR exists, inspect its branch and recent commits to see how many evolution passes have already been made (`runNum = number of commits on the PR branch ahead of main + 1`), and inspect the current code on that branch (`index.html`, `src/style.css`, `src/main.ts`) before editing.
-3. If no open PR exists yet, start from `main` as run #1.
+## Step 1: Check existing progress & branch state
+1. Count how many daily UI polish updates have already been merged into `main` (e.g., via `git log --grep="feat: ongoing UI" --oneline` or merged PRs titled `feat: ongoing UI ...`).
+2. Also check if there is already an open pull request titled `feat: ongoing UI ...`. If an open PR exists, inspect its branch and add its unmerged commits ahead of `main` to the count, and base your edits on that branch's current files (`index.html`, `src/style.css`, `src/main.ts`).
+3. Set `runNum = total previous UI polish updates + 1` (so progress keeps advancing smoothly across runs even after previous PRs are merged into `main`).
 
 ## Step 2: Make today's incremental change
 - **Runs 1–30 (gradual month-long transformation):** On EVERY run, make BOTH:

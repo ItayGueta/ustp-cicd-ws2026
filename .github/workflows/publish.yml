@@ -2,18 +2,50 @@ name: Publish to page
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["UI Polish"]
+    types: [completed]
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  build:
-    uses: ./.github/workflows/main.yml
+  merge-ui-polish:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
+
+    steps:
+      - name: Auto-merge verified UI Polish bot PR
+        id: merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PR_NUMBER="$(gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and .head.repo != null and .head.repo.full_name == .base.repo.full_name and .draft == false and (.title | startswith("feat: ongoing UI "))) | .number' \
+            | head -n 1)"
+
+          if [ -z "$PR_NUMBER" ]; then
+            echo "No matching UI Polish bot PR open."
+            echo "merged=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "Merging verified bot PR #${PR_NUMBER}..."
+          gh pr merge "$PR_NUMBER" --squash --delete-branch
+          echo "merged=true" >> "$GITHUB_OUTPUT"
 
   deploy:
-    needs: build
+    needs: merge-ui-polish
+    if: always() && (github.event_name == 'workflow_dispatch' || needs.merge-ui-polish.outputs.merged == 'true')
     runs-on: ubuntu-latest
 
     environment:
@@ -21,11 +53,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Download build artifacts
-        uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: web-app
-          path: dist/
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+
+      - name: Install dependencies
+        run: npm install --no-package-lock
+
+      - name: Build
+        run: npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
