@@ -13,7 +13,8 @@
 }
 
 * { box-sizing: border-box; }
-body { min-width: 320px; min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 49% 49%, #151b2a 0, #0d111a 37%, #090b12 75%); }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 49% 49%, #151b2a 0, #0d111a 37%, #090b12 75%),
+    linear-gradient(120deg, rgba(255, 215, 64, 0.04) 0%, rgba(255, 215, 64, 0.01) 100%); }
 button { font: inherit; }
 .app-shell { max-width: 1440px; min-height: 100vh; margin: 0 auto; padding: 0 7.1%; }
 .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
