@@ -14,7 +14,9 @@ checkout:
   fetch: ["*"]
   fetch-depth: 0
 
-engine: copilot
+engine:
+  id: copilot
+  model: agent
 model-routing: false
 
 network:
