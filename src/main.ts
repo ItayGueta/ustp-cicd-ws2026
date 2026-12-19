@@ -15,7 +15,8 @@ const SHAPES: Record<PieceType, Matrix> = {
   S: [[0, 1, 1], [1, 1, 0]],
   Z: [[1, 1, 0], [0, 1, 1]],
   J: [[1, 0.05, 0], [0.9, 1, 0.15]],
-  L: [[0, 0, 1], [1, 1, 1]],
+  L: [[0, 1, 0], [1, 1, 1]], // morphing L toward K (run 2)
+
 };
 
 const COLORS: Record<PieceType, [string, string]> = {
