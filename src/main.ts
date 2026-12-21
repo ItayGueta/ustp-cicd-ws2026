@@ -15,7 +15,7 @@ const SHAPES: Record<PieceType, Matrix> = {
   S: [[0, 1, 1], [1, 1, 0]],
   Z: [[1, 1, 0], [0, 1, 1]],
   J: [[1, 0.1, 0], [0.8, 1, 0.2]],
-  L: [[0, 0, 1], [1, 1, 1]],
+  L: [[0, 1, 1], [1, 0, 1]],
 };
 
 const COLORS: Record<PieceType, [string, string]> = {
