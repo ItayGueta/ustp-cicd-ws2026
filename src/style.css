@@ -14,7 +14,7 @@
 
 * { box-sizing: border-box; }
 body { min-width: 320px; min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 49% 49%, #151b2a 0, #0d111a 37%, #090b12 75%),
-    linear-gradient(120deg, rgba(255, 215, 64, 0.04) 0%, rgba(255, 215, 64, 0.01) 100%);
+    linear-gradient(120deg, rgba(255, 215, 64, 0.07) 0%, rgba(255, 215, 64, 0.02) 100%);
   /* Subtle starfield hint */
   background-image:
     radial-gradient(circle at 20% 30%, rgba(255,255,255,0.018) 0.5px, transparent 1.2px),
