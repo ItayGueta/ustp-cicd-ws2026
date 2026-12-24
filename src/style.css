@@ -23,9 +23,19 @@ body { min-width: 320px; min-height: 100vh; margin: 0; background: radial-gradie
     radial-gradient(circle at 80% 20%, rgba(255,255,255,0.01) 0.8px, transparent 1.6px),
     radial-gradient(circle at 35% 75%, rgba(255,255,255,0.013) 0.7px, transparent 1.4px),
     radial-gradient(ellipse at 49% 49%, #151b2a 0, #0d111a 37%, #090b12 75%),
-    linear-gradient(120deg, rgba(255, 215, 64, 0.07) 0%, rgba(255, 215, 64, 0.02) 100%);
+    linear-gradient(120deg, rgba(255, 215, 64, 0.09) 0%, rgba(255, 215, 64, 0.03) 100%);
   position: relative;
+  box-shadow: 0 0 0 2px rgba(255, 215, 64, 0.06) inset, 0 0 18px 2px #ffe06622 inset;
 }
+
+/* Subtle sci-fi border for main game area */
+.board-frame {
+  box-shadow: 0 0 0 2.5px rgba(255, 215, 64, 0.13) inset, 0 0 40px #ffe0660a;
+  border: 1.5px solid rgba(158,176,207,.25);
+  border-radius: 4px;
+  background: #0c101a;
+}
+
 body::before {
   content: '';
   pointer-events: none;
