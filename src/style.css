@@ -25,7 +25,8 @@ body { min-width: 320px; min-height: 100vh; margin: 0; background: radial-gradie
     radial-gradient(ellipse at 49% 49%, #151b2a 0, #0d111a 37%, #090b12 75%),
     linear-gradient(120deg, rgba(255, 215, 64, 0.09) 0%, rgba(255, 215, 64, 0.03) 100%);
   position: relative;
-  box-shadow: 0 0 0 2px rgba(255, 215, 64, 0.06) inset, 0 0 18px 2px #ffe06622 inset;
+  box-shadow: 0 0 0 2px rgba(255, 215, 64, 0.09) inset, 0 0 18px 2px #ffe06633 inset, 0 0 12px 2px #ffe06644;
+  /* Run 7: Slightly stronger gold glow for subtle Star Wars accent */
 }
 
 /* Subtle sci-fi border for main game area */

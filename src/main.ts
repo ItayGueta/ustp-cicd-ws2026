@@ -14,7 +14,7 @@ const SHAPES: Record<PieceType, Matrix> = {
   T: [[0, 1, 0], [1, 1, 1]],
   S: [[0, 1, 1], [1, 1, 0]],
   Z: [[1, 1, 0], [0, 1, 1]],
-  J: [[1, 0, 0, 1], [0, 1, 1, 0]], // morphing J toward V (run 6: more open, wider V)
+  J: [[1, 0, 0, 0, 1], [0, 1, 1, 1, 0]], // morphing J toward V (run 7: even wider, more V-like)
   L: [[0, 0, 1], [1, 1, 1]],
 };
 
