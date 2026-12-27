@@ -16,6 +16,28 @@
 body { min-width: 320px; min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 49% 49%, #151b2a 0, #0d111a 37%, #090b12 75%),
     linear-gradient(120deg, rgba(255, 215, 64, 0.04) 0%, rgba(255, 215, 64, 0.01) 100%); }
 
+/* Subtle Star Wars polish: faint gold border and a soft starfield overlay */
+body::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    repeating-radial-gradient(circle at 60% 30%, #ffe06622 0 1px, transparent 1px 100%),
+    repeating-radial-gradient(circle at 20% 80%, #ffe06618 0 1px, transparent 1px 100%),
+    repeating-radial-gradient(circle at 80% 60%, #fffbe622 0 1px, transparent 1px 100%);
+  opacity: 0.18;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+.app-shell {
+  border: 1.5px solid #ffe06622;
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px #ffe06611;
+}
+
 body::before {
   content: '';
   position: fixed;
