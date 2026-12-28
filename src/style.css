@@ -32,6 +32,12 @@ body::before {
   pointer-events: none;
 }
 
+/* Subtle Star Wars polish: add a faint gold glow to the board frame */
+.board-frame {
+  box-shadow: 0 0 0 2px #ffe06633, 0 20px 70px #0006, 0 0 40px #9f78ff0a;
+  border: 1.5px solid #ffe06633;
+}
+
 .app-shell {
   border: 1.5px solid #ffe06622;
   border-radius: 12px;
