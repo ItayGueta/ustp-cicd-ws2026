@@ -51,7 +51,7 @@ body::before {
   pointer-events: none;
 }
 button { font: inherit; }
-.app-shell { max-width: 1440px; min-height: 100vh; margin: 0 auto; padding: 0 7.1%; }
+.app-shell { max-width: 1440px; min-height: 100vh; margin: 0 auto; padding: 0 7.1%; border: 1.5px solid #ffe06622; border-radius: 12px; box-shadow: 0 0 0 2px #ffe06611; }
 .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 12px; color: #f2f4fa; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: .13em; }
 .brand-light { color: #929bb0; font-weight: 500; }
