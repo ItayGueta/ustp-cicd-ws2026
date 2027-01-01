@@ -44,6 +44,7 @@ safe-outputs:
     draft: false
     max: 1
     if-no-changes: "warn"
+    auto-merge: squash
   push-to-pull-request-branch:
     target: "*"
     required-title-prefix: "feat: ongoing UI "
@@ -56,9 +57,10 @@ safe-outputs:
 You are an autonomous coding agent running once a day on this repository.
 
 ## Step 1: Check existing PR / branch state
-1. Check if there is already an open pull request for the ongoing UI polish (e.g., titled `feat: ongoing UI & visual polish`).
-2. If an open PR exists, inspect its branch and recent commits to see how many evolution passes have already been made (`runNum = number of commits on the PR branch ahead of main + 1`), and inspect the current code on that branch (`index.html`, `src/style.css`, `src/main.ts`) before editing.
-3. If no open PR exists yet, start from `main` as run #1.
+1. Find open pull requests titled `feat: ongoing UI & visual polish` that target `main`. Ignore `[review]` PRs and PRs whose head branch is itself a review branch.
+2. Reuse the existing non-review UI-polish PR and its head branch. If more than one exists, use the most recently updated one and do not create another PR. Only start from `main` when no non-review UI-polish PR is open.
+3. Inspect the selected branch's commits ahead of `main` to calculate `runNum`, and inspect `index.html`, `src/style.css`, and `src/main.ts` before editing. Keep the existing branch's changes; do not reset it to `main`.
+4. If the selected branch conflicts with `main`, resolve the conflict on that same branch when safe. If it cannot be resolved without losing work, stop and report the blocker instead of opening a duplicate PR.
 
 ## Step 2: Make today's incremental change
 - **Runs 1–30 (gradual month-long transformation):** On EVERY run, make BOTH:
@@ -71,6 +73,6 @@ You are an autonomous coding agent running once a day on this repository.
 - **Runs 31+ (escalation mode — do NOT stop):** Triple down. Make it look like you are shipping normal new features, widgets, or content upgrades, except each new "feature" does something increasingly weird and deadpan unhinged — starting with casually reminding the player that the drummer from Def Leppard only has one arm (via tooltips, achievement toasts, ticker banners, pause trivia, HUD modules, fake settings, etc.) and escalating into stranger absurdities on every run after.
 
 ## Step 3: Verify & publish
-- The game does not need to stay strictly playable, but run `npm install --no-package-lock` (if `node_modules` is missing) and `npm run build` to verify the app compiles cleanly. Only modify game source files (`index.html`, `src/style.css`, `src/main.ts`, and `tests/game.test.mjs` if needed); do not commit `package-lock.json` or build outputs.
+- Run `npm install --no-package-lock` if `node_modules` is missing, then run both `npm run build` and `npm test`. Do not publish changes if either command fails. Only modify game source files (`index.html`, `src/style.css`, `src/main.ts`, and `tests/game.test.mjs` if needed); do not commit `package-lock.json` or build outputs.
 - **Naming convention:** Keep the PR title (`feat: ongoing UI & visual polish`), PR body, and commit messages concise, understated, and focused on general UI/layout polish (e.g., `style: refine grid contrast and typography`, `feat: add gameplay hints widget`), without referencing the Easter-egg themes (Star Wars, Viktor, or Def Leppard).
 - If an open UI polish PR already exists, use `push-to-pull-request-branch` to push today's commit to that existing PR branch. Otherwise, use `create-pull-request` to open the PR.
